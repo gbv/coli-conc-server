@@ -129,7 +129,10 @@
     },
     {
       "repository": "gbv/bartoc.org",
-      "command": "srv update bartoc-dev",
+      "command": [
+        "srv update bartoc-dev",
+        "srv exec bartoc-dev -T bartoc-dev bash -c 'wait-on --timeout 30000 http://localhost:3000/status && bash /usr/src/app/bartoc/bin/import-registries.sh /usr/src/app/jskos-server'"
+      ],
       "event": "workflow_run",
       "action": "completed",
       "filter": {

@@ -4,3 +4,5 @@
 00 06 * * * cd /usr/src/app/bartoc && npm run dump > /proc/1/fd/1 2>/proc/1/fd/2
 # Enrich development data after the dump; the next search update runs at 12:00.
 00 09 * * * /config/ddc-bk-mappings.sh
+# Harvest registries after the other daily data jobs.
+00 10 * * * /bin/sh /config/registry-workflow.sh > /proc/1/fd/1 2>/proc/1/fd/2

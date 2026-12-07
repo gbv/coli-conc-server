@@ -10,6 +10,9 @@ services:
       - $DATA/bartoc-vocabularies-dev:/bartoc-vocabularies:ro
       - $DATA/bartoc-dev/dumps:/usr/src/app/bartoc/data/dumps
       - $DATA/bartoc-dev/reports:/usr/src/app/bartoc/data/reports
+      - $DATA/bartoc-dev/harvested:/usr/src/app/bartoc/data/harvested
+      - $DATA/bartoc-dev/reconciled:/usr/src/app/bartoc/data/reconciled
+      - $DATA/bartoc-dev/registry-reports:/usr/src/app/bartoc/data/registry-reports
     environment:
       - BASE_URL=https://dev.bartoc.org/
       - |

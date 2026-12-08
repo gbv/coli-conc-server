@@ -1,0 +1,26 @@
+services:
+  jskos-server-docs:
+    image: swaggerapi/swagger-ui:v5.36.0
+    networks:
+      - nginx
+    environment:
+      - VIRTUAL_HOST=coli-conc.gbv.de
+      - VIRTUAL_PORT=8080
+      - VIRTUAL_PATH=/api-docs/
+      - VIRTUAL_DEST=/
+      - 'URLS=[
+          {"url": "/api/openapi.json", "name": "JSKOS Server"},
+          {"url": "/dev-api/openapi.json", "name": "JSKOS Server Dev"},
+          {"url": "/test-api/openapi.json", "name": "JSKOS Server Test"}
+        ]'
+      - URLS_PRIMARY_NAME=JSKOS Server
+      - PERSIST_AUTHORIZATION=true
+    restart: unless-stopped
+    labels:
+      description: "API documentation of the coli-conc JSKOS Server instances"
+      type: application
+
+networks:
+  nginx:
+    external: true
+    name: nginx

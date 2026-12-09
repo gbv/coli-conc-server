@@ -1,0 +1,11 @@
+{
+  "urls": [
+    { "url": "/api/openapi.json", "name": "JSKOS Server" },
+    { "url": "/dev-api/openapi.json", "name": "JSKOS Server Dev" },
+    { "url": "/test-api/openapi.json", "name": "JSKOS Server Test" },
+    { "url": "https://bartoc.org/api/openapi.json", "name": "BARTOC" },
+    { "url": "https://dev.bartoc.org/api/openapi.json", "name": "BARTOC Dev" }
+  ],
+  "urls.primaryName": "JSKOS Server",
+  "persistAuthorization": true
+}
